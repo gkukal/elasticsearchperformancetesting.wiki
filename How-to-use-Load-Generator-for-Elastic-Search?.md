@@ -1,7 +1,7 @@
 # Type of Load Generators 
 This has three types of Load Generators. 
 * 
-L<Load generator with runtime created data|https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataToElasticSearch.java>
+[Load generator with runtime created](https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataToElasticSearch.java)
 * [Load data with data read from a file dump] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataWithProductionDumpMessages.java)
 * [Load Generator to put Search Load] ( https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadESWithSearchAndAggQueries.java )
 
