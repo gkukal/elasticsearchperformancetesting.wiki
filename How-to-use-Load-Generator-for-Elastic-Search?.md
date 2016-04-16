@@ -1,6 +1,12 @@
-This has three types of Load Generators. Load generator with runtime created data, Load data with data read from a file dump, Load Generator to put Search Load.
-mvn clean install create multiple executable running jars.
-Pick the one you want to run. Create a config file for that just like here <https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config>
+# Type of Load Generators 
+This has three types of Load Generators. 
+* Load generator with runtime created data
+* Load data with data read from a file dump
+* Load Generator to put Search Load.
+# Package it and run it 
+mvn clean install 
+This will create multiple executable running jars.
+Pick the one you want to run. Create a config file for that just like here 
 Run with this command 
 nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt &
 
