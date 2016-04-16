@@ -8,7 +8,8 @@ This has three types of Load Generators.
     mvn clean install 
 * This will create multiple executable running jars.
 * Pick the one you want to run. Create a config file for that just like [here] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config) 
-Run with this command 
+Run with this command
+   
     nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt &
 
 # Understand the config file. 
