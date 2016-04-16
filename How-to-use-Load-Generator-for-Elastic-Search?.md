@@ -10,8 +10,9 @@ This has three types of Load Generators.
 * This will create multiple executable running jars.
 * Pick the one you want to run. Create a config file for that just like [here] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config) 
 Run with this command
-    `nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt & `
+ `nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt & `
 
+***
 
 # Understand the config file & LoadDataWithProductionDumpMessages explained. 
 * Load generator which create messages from a file which has real documents as json and also generates data on the fly. 
@@ -32,8 +33,8 @@ In case you do not have graphite, you can still get metrics as CSV in a folder o
 You need to specify the IP of the primary shard in “elasticsearch/cluster_host_ips”. Just provide one IP. Not multiple here. 
 When “restclient/load/useRouting” = true, it picks up the IP from  “elasticsearch/cluster_host_ips” and looks which SHARD number it belongs to and routes all the bulk calls from this script to that shard only. So all bulk calls going from this instance of the script will go to that IP and will stay there. Read more in this blog about routing “Routing to the Rescue( by the way it is smart routing )
 * If this ““restclient/load/useRouting” config is missing or false, there is no routing. The default behavior sets in.
-`
-    {
+
+`{
   "loadconfig": {
     "experiment": {
       "name": "Log_ES_A10_GK3",
