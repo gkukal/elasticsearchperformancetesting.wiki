@@ -1,20 +1,24 @@
 # Type of Load Generators 
 This has three types of Load Generators. 
-* Load generator with runtime created data 
+* [Load generator with runtime created data]()
 * [Load data with data read from a file dump] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataWithProductionDumpMessages.java)
-* Load Generator to put Search Load.
-# Package it and run it 
-mvn clean install 
-This will create multiple executable running jars.
-Pick the one you want to run. Create a config file for that just like here 
-Run with this command 
-nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt &
+* [Load Generator to put Search Load] ()
 
-Understand the config file. 
-LoadDataWithProductionDumpMessages explained. Load generator which create messages from a file which has real documents as json and also generates data on the fly. Details are here:
-https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataWithProductionDumpMessages.java
-50% of the load generated is through documents created on the fly. You can change the code here to meet your needs. Change class LogDataMimickProduction here <https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataWithProductionDumpMessages.java>
-The config file is very extensive. https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config
+# Package it and run it 
+    mvn clean install 
+* This will create multiple executable running jars.
+* Pick the one you want to run. Create a config file for that just like [here] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config) 
+Run with this command 
+
+    nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt &
+
+# Understand the config file. 
+
+# LoadDataWithProductionDumpMessages explained. 
+* Load generator which create messages from a file which has real documents as json and also generates data on the fly. 
+* 50% of the load generated is through documents created on the fly. You can change the code here to meet your needs. Change class [LogDataMimickProduction here] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataWithProductionDumpMessages.java)
+* The config file is very extensive.
+*  https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config
 Provide the full path of the file here “loadproduction/path” in the config file.
 Keep the file not very big. Let’s say 1 million docs. Avoid JVM OOM because all the documents will be loaded in memory.
 Change the threads that will ingest data as well as bulk size under section “restclient”
