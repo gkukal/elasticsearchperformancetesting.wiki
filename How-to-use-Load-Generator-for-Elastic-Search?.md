@@ -9,12 +9,10 @@ This has three types of Load Generators.
 * This will create multiple executable running jars.
 * Pick the one you want to run. Create a config file for that just like [here] (https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/resources/loadconfig.config) 
 Run with this command
-   
     nohup java -jar -Xms9g -Xms9g LoadDataWithProductionDumpMessages.jar loadconfig.config > log.txt 2> errors.txt &
 
-# Understand the config file. 
 
-# LoadDataWithProductionDumpMessages explained. 
+# Understand the config file & LoadDataWithProductionDumpMessages explained. 
 * Load generator which create messages from a file which has real documents as json and also generates data on the fly. 
 * 50% of the load generated is through documents created on the fly. You can change the code here to meet your needs. Change class [LogDataMimickProduction here](https://github.com/gkukal/elasticsearchperformancetesting/blob/master/src/main/java/com/jg/elasticsearch/load/LoadDataWithProductionDumpMessages.java)
 * The config file is very extensive.
